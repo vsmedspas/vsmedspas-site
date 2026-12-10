@@ -1,0 +1,9 @@
+/sms-terms /sms-terms.html 200
+/sms-terms/ /sms-terms.html 200
+/privacy-policy /privacy-policy.html 200
+/privacy-policy/ /privacy-policy.html 200
+
+/cdn/shop/*  https://cdn.shopify.com/:splat  301
+
+/privacy /privacy-policy 301!
+/privacy/ /privacy-policy 301!

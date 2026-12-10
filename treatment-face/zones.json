@@ -1,0 +1,358 @@
+{
+  "base": "assets/base.webp",
+  "baseIsPlaceholder": false,
+  "baseSize": [
+    1248,
+    1664
+  ],
+  "copyIsPlaceholder": false,
+  "zonesPendingConfirmation": false,
+  "bookUrl": "https://vsmedspas.com/#book",
+  "image": "assets/base.webp",
+  "layout": {
+    "leftGutter": 0.26,
+    "rightGutter": 0.3,
+    "topGutter": 0.12,
+    "bottomGutter": 0.26
+  },
+  "clips": {
+    "idle": {
+      "id": "resting",
+      "src": "assets/clips/resting.mp4",
+      "webm": "assets/clips/resting.webm",
+      "poster": "assets/clips/resting-poster.webp",
+      "loopClean": false,
+      "crossfadeLoop": true,
+      "variety": [
+        {
+          "id": "resting-smile",
+          "src": "assets/clips/resting-smile.mp4",
+          "webm": "assets/clips/resting-smile.webm",
+          "loopClean": true
+        },
+        {
+          "id": "waiting-face",
+          "src": "assets/clips/waiting-face.mp4",
+          "webm": "assets/clips/waiting-face.webm",
+          "loopClean": true
+        }
+      ]
+    },
+    "crossfadeMs": 250,
+    "reference": {
+      "fullMovement": "clips-src/quick full movement run through .mp4"
+    },
+    "intro": {
+      "id": "marble-reveal",
+      "src": "assets/clips/marble-reveal.mp4",
+      "webm": "assets/clips/marble-reveal.webm",
+      "poster": "assets/clips/marble-reveal-poster.webp",
+      "crossfadeMs": 300
+    }
+  },
+  "zones": [
+    {
+      "id": "forehead_wrinkles",
+      "label": "Forehead Wrinkles",
+      "labelLines": [
+        "Forehead",
+        "Wrinkles"
+      ],
+      "anchor": [
+        0.4472,
+        0.2257
+      ],
+      "bubble": [
+        -0.12,
+        0.08
+      ],
+      "bubbleR": 0.11,
+      "side": "left",
+      "labelPos": "below",
+      "circle": "assets/callouts/forehead-wrinkles.webp",
+      "clip": "assets/clips/forehead-wrinkles.mp4",
+      "description": "Botox® Cosmetic and Dysport® to soften expression lines, including forehead lines. Neurotoxins relax targeted muscles to soften the look of lines caused by repeated facial movement. Your injector maps each area to your natural expression so results look refreshed, never frozen.",
+      "copyIsPlaceholder": false,
+      "clipWebm": "assets/clips/forehead-wrinkles.webm",
+      "clipLoopClean": false,
+      "service": "Neurotoxins",
+      "sourceUrl": "https://vsmedspas.com/neurotoxins",
+      "ba": "assets/ba/forehead_wrinkles.webp",
+      "baAlt": "Before and after of neurotoxin treatment for forehead lines. Real VS Med Spas patient; individual results vary."
+    },
+    {
+      "id": "frown_lines",
+      "label": "Frown Lines",
+      "labelLines": [
+        "Frown",
+        "Lines"
+      ],
+      "anchor": [
+        0.5172,
+        0.3299
+      ],
+      "bubble": [
+        1.12,
+        0.1
+      ],
+      "bubbleR": 0.11,
+      "side": "right",
+      "labelPos": "below",
+      "circle": "assets/callouts/frown-lines.webp",
+      "clip": "assets/clips/frown-lines.mp4",
+      "description": "Botox® Cosmetic and Dysport® to soften expression lines, including frown lines between the brows. Your injector maps each area to your natural expression so results look refreshed, never frozen.",
+      "copyIsPlaceholder": false,
+      "clipWebm": "assets/clips/frown-lines.webm",
+      "clipLoopClean": false,
+      "service": "Neurotoxins",
+      "sourceUrl": "https://vsmedspas.com/neurotoxins",
+      "ba": "assets/ba/frown_lines.webp",
+      "baAlt": "Before and after of neurotoxin treatment for frown lines between the brows. Real VS Med Spas patient; individual results vary."
+    },
+    {
+      "id": "crows_feet",
+      "label": "Crow’s Feet",
+      "labelLines": [
+        "Crow’s",
+        "Feet"
+      ],
+      "anchor": [
+        0.2403,
+        0.3871
+      ],
+      "bubble": [
+        -0.15,
+        0.36
+      ],
+      "bubbleR": 0.11,
+      "side": "left",
+      "labelPos": "below",
+      "circle": "assets/callouts/crows-feet.webp",
+      "clip": "assets/clips/crows-feet.mp4",
+      "description": "Botox® Cosmetic and Dysport® to soften expression lines, including crow’s feet. Your injector maps each area to your natural expression so results look refreshed, never frozen.",
+      "copyIsPlaceholder": false,
+      "clipWebm": "assets/clips/crows-feet.webm",
+      "clipLoopClean": false,
+      "service": "Neurotoxins",
+      "sourceUrl": "https://vsmedspas.com/neurotoxins"
+    },
+    {
+      "id": "undereyes",
+      "label": "Under Eyes",
+      "labelLines": [
+        "Under Eyes"
+      ],
+      "anchor": [
+        0.6667,
+        0.4444
+      ],
+      "bubble": [
+        1.14,
+        0.34
+      ],
+      "bubbleR": 0.11,
+      "side": "right",
+      "labelPos": "below",
+      "circle": "assets/callouts/undereyes.webp",
+      "clip": "assets/clips/undereye.mp4",
+      "clipWebm": "assets/clips/undereye.webm",
+      "clipLoopClean": false,
+      "description": "Softening hollows and shadows beneath the eyes. Your injector plans placement and the amount of product around your anatomy and the look you want, from subtle refinement to a more sculpted result.",
+      "copyIsPlaceholder": false,
+      "service": "Dermal Filler",
+      "sourceUrl": "https://vsmedspas.com/under-eye",
+      "ba": "assets/ba/undereyes.webp",
+      "baAlt": "Before and after of under eye filler, softening hollows and shadows. Real VS Med Spas patient; individual results vary."
+    },
+    {
+      "id": "cheeks",
+      "label": "Cheeks",
+      "labelLines": [
+        "Cheeks"
+      ],
+      "anchor": [
+        0.3062,
+        0.5313
+      ],
+      "bubble": [
+        -0.14,
+        0.54
+      ],
+      "bubbleR": 0.11,
+      "side": "left",
+      "labelPos": "below",
+      "circle": "assets/callouts/cheeks.webp",
+      "clip": "assets/clips/cheek.mp4",
+      "clipWebm": "assets/clips/cheek.webm",
+      "clipLoopClean": false,
+      "description": "Lift and contour through the cheekbones and midface. Your injector plans placement and the amount of product around your anatomy and the look you want, from subtle refinement to a more sculpted result.",
+      "copyIsPlaceholder": false,
+      "service": "Dermal Filler",
+      "sourceUrl": "https://vsmedspas.com/cheek-augmentation",
+      "ba": "assets/ba/cheeks.webp",
+      "baAlt": "Before and after of cheek augmentation with dermal filler. Real VS Med Spas patient; individual results vary."
+    },
+    {
+      "id": "laugh_lines",
+      "label": "Laugh Lines",
+      "labelLines": [
+        "Laugh",
+        "Lines"
+      ],
+      "anchor": [
+        0.6479,
+        0.5745
+      ],
+      "bubble": [
+        1.13,
+        0.52
+      ],
+      "bubbleR": 0.11,
+      "side": "right",
+      "labelPos": "below",
+      "circle": "assets/callouts/laugh-lines.webp",
+      "clip": "assets/clips/laugh-lines.mp4",
+      "description": "Hyaluronic acid and collagen stimulating fillers to sculpt, balance and restore. Dermal fillers are injectable gels placed beneath the skin to restore volume, refine contour and bring balance to the face. Smile lines are among the areas planned together in the Glow Up Package.",
+      "copyIsPlaceholder": false,
+      "clipWebm": "assets/clips/laugh-lines.webm",
+      "clipLoopClean": false,
+      "service": "Dermal Filler",
+      "sourceUrl": "https://vsmedspas.com/dermal-filler"
+    },
+    {
+      "id": "jawline",
+      "label": "Jawline",
+      "labelLines": [
+        "Jawline"
+      ],
+      "anchor": [
+        0.3145,
+        0.6865
+      ],
+      "bubble": [
+        -0.14,
+        0.78
+      ],
+      "bubbleR": 0.11,
+      "side": "left",
+      "labelPos": "below",
+      "circle": "assets/callouts/jawline.webp",
+      "clip": "assets/clips/jawline.mp4",
+      "description": "Filler placed to define and sculpt a softer, contoured jawline. Your injector plans placement and the amount of product around your anatomy and the look you want, from subtle refinement to a more sculpted result.",
+      "copyIsPlaceholder": false,
+      "clipWebm": "assets/clips/jawline.webm",
+      "clipLoopClean": false,
+      "service": "Dermal Filler",
+      "sourceUrl": "https://vsmedspas.com/female-jawline",
+      "ba": "assets/ba/jawline.webp",
+      "baAlt": "Before and after of jawline filler and contouring. Real VS Med Spas patient; individual results vary."
+    },
+    {
+      "id": "lip_lines",
+      "label": "Lip Lines",
+      "labelLines": [
+        "Lip",
+        "Lines"
+      ],
+      "anchor": [
+        0.5747,
+        0.605
+      ],
+      "bubble": [
+        1.13,
+        0.7
+      ],
+      "bubbleR": 0.11,
+      "side": "right",
+      "labelPos": "below",
+      "circle": "assets/callouts/lip-lines.webp",
+      "clip": "assets/clips/lips.mp4",
+      "clipWebm": "assets/clips/lips.webm",
+      "clipLoopClean": false,
+      "description": "Shape, symmetry and hydration for the lips. Concerns Lip Augmentation may address include lip border definition, and hydration and softness.",
+      "copyIsPlaceholder": false,
+      "service": "Dermal Filler",
+      "sourceUrl": "https://vsmedspas.com/lip-augmentation",
+      "ba": "assets/ba/lip_lines.webp",
+      "baAlt": "Before and after of lip augmentation, showing lip border and hydration. Real VS Med Spas patient; individual results vary."
+    },
+    {
+      "id": "lips",
+      "label": "Lips",
+      "labelLines": [
+        "Lips"
+      ],
+      "anchor": [
+        0.5235,
+        0.6458
+      ],
+      "bubble": [
+        1.13,
+        0.9
+      ],
+      "bubbleR": 0.11,
+      "side": "right",
+      "labelPos": "below",
+      "circle": "assets/callouts/lips.webp",
+      "clip": "assets/clips/lips.mp4",
+      "clipWebm": "assets/clips/lips.webm",
+      "clipLoopClean": false,
+      "description": "Shape, symmetry and hydration for the lips. Your injector plans placement and the amount of product around your anatomy and the look you want, from subtle refinement to a more sculpted result.",
+      "copyIsPlaceholder": false,
+      "service": "Dermal Filler",
+      "sourceUrl": "https://vsmedspas.com/lip-augmentation",
+      "ba": "assets/ba/lips.webp",
+      "baAlt": "Before and after of lip augmentation with dermal filler. Real VS Med Spas patient; individual results vary."
+    },
+    {
+      "id": "chin",
+      "label": "Chin",
+      "labelLines": [
+        "Chin"
+      ],
+      "anchor": [
+        0.4974,
+        0.7241
+      ],
+      "bubble": [
+        -0.14,
+        0.9
+      ],
+      "bubbleR": 0.11,
+      "side": "left",
+      "labelPos": "below",
+      "circle": "assets/callouts/chin.webp",
+      "clip": "assets/clips/chin.mp4",
+      "clipWebm": "assets/clips/chin.webm",
+      "clipLoopClean": false,
+      "description": "Refined projection for a softer, balanced profile. Your injector plans placement and the amount of product around your anatomy and the look you want, from subtle refinement to a more sculpted result.",
+      "copyIsPlaceholder": false,
+      "service": "Dermal Filler",
+      "sourceUrl": "https://vsmedspas.com/female-chin",
+      "ba": "assets/ba/chin.webp",
+      "baAlt": "Before and after of chin filler for a balanced profile. Real VS Med Spas patient; individual results vary."
+    },
+    {
+      "id": "glow",
+      "label": "Skin Glow",
+      "labelLines": [
+        "Skin Glow"
+      ],
+      "kind": "pill",
+      "wholeFace": true,
+      "clip": "assets/clips/glowing-skin.mp4",
+      "clipWebm": "assets/clips/glowing-skin.webm",
+      "clipLoopClean": false,
+      "clipAlts": [
+        "assets/clips/radiant-skin-1.mp4",
+        "assets/clips/radiant-skin-2.mp4"
+      ],
+      "description": "Professional chemical peels resurface the outer layers of the skin to reveal a brighter, smoother, more even complexion. VS Med Spa offers the Cosmelan® depigmentation peel, designed to address stubborn pigmentation and melasma.",
+      "copyIsPlaceholder": false,
+      "service": "Chemical Peels",
+      "sourceUrl": "https://vsmedspas.com/chemical-peels",
+      "ba": "assets/ba/glow.webp",
+      "baAlt": "Before and after of a professional chemical peel. Real VS Med Spas patient; individual results vary."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+/* VS Med Spa statue break-out opener (v4, 20 s clip), scoped to #sop and html.sop-*. Source: opener-v4 draft 6b1730597e94. */
+@font-face{font-family:"Cormorant";src:url(../assets/statue-opener/fonts/cormorant-normal.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url(../assets/statue-opener/fonts/jost-normal.woff2) format("woff2");font-weight:300 600;font-display:swap}
+html.sop-on body>*:not(#sop){visibility:hidden}
+html.sop-on,html.sop-on body{overflow:hidden!important}
+html.sop-landing,html.sop-landing body{scroll-behavior:auto!important}
+#sop{--pad:clamp(20px,3.4vw,56px);--hero-ink:#1b1511;--hero-ink2:rgba(27,21,17,.72);--gold:#B39A6E;position:fixed;inset:0;z-index:99990;overflow:hidden;pointer-events:none;background:#F7F4EE url(../assets/statue-opener/marble-white.webp) center/cover no-repeat}
+#sop *{box-sizing:border-box}
+#sop #gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+#sop #gl.over{z-index:3;background:transparent}
+#sop .reveal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;pointer-events:none}
+#sop .reveal.on{opacity:1}
+#sop .veil{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0}
+#sop .scrim-b{display:none}
+#sop .pre{position:absolute;inset:0;pointer-events:none;z-index:6}
+#sop .pre>*{pointer-events:auto}
+#sop .pre-hud{position:absolute;left:var(--pad);bottom:calc(var(--pad) - 6px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;opacity:0}
+/* counter: 32px, matte site gold */
+#sop .pre-count{font:300 32px/.9 "Cormorant",Georgia,serif;letter-spacing:.02em;color:#B39A6E;font-variant-numeric:lining-nums tabular-nums}
+#sop .pre-count span{display:inline-block;min-width:1.4em}
+#sop .pre-load{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#sop .pre-load-word{position:relative;font:400 10px/1 "Jost",system-ui,sans-serif;letter-spacing:.5em;text-transform:uppercase;color:rgba(179,154,110,.45)}
+#sop .pre-load-word::after{content:attr(data-text);position:absolute;inset:0;color:#B39A6E;clip-path:inset(0 calc(100% - var(--fill,0%)) 0 0)}
+#sop .pre-load-line{display:block;width:clamp(100px,12vw,170px);height:1px;background:rgba(179,154,110,.3);overflow:hidden}
+#sop .pre-load-line i{display:block;height:100%;width:100%;background:#B39A6E;transform-origin:0 50%;transform:scaleX(0)}
+#sop .pre-skip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));min-width:64px;min-height:44px;padding:0 12px;background:none;border:0;color:#B39A6E;font:400 10.5px/1 "Jost",system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;cursor:pointer}
+
+#sop #sopWhite{position:absolute;inset:0;z-index:20;background:#fff;opacity:0;pointer-events:none}

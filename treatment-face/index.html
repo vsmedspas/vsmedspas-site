@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VS Med Spa · Treatment Face (Preview)</title>
+<meta name="description" content="Preview only interactive illustration of treatment areas. Not a live page and not a real patient.">
+<meta name="robots" content="noindex,nofollow">
+<script>if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo","intro-pending");}</script>
+<link rel="preload" as="image" href="assets/clips/marble-reveal-poster.webp" type="image/webp">
+<style>@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Figtree:wght@300;400;500&display=swap" rel="stylesheet">
+<style>html.intro-pending #canvas,html.intro-pending .clip-layer video{opacity:0!important;visibility:hidden}html.intro-pending .clip-poster{opacity:1;visibility:visible;z-index:5}</style>
+<style>
+:root{--board-ar:0.847826;--stage-left:16.667%;--stage-top:8.696%;--stage-w:64.103%;--stage-h:72.464%;--hh:76px}
+.board{aspect-ratio:var(--board-ar)}
+.stage{left:var(--stage-left);top:var(--stage-top);width:var(--stage-w);height:var(--stage-h)}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="intro-lock">
+<a class="skip" href="#zoneList">Skip to treatment list</a>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="https://vsmedspas.com/" aria-label="VS Med Spas home">
+      <img src="assets/logo.svg" alt="VS Med Spas logo" width="46" height="46">
+      <span class="wm"><b>VS MED SPAS</b><small>Beverly Hills</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <div class="dd">
+        <button type="button" aria-haspopup="true">Treatments<span>+</span></button>
+        <div class="menu">
+          <div>
+            <h6>Injectables</h6>
+            <a href="https://vsmedspas.com/dermal-filler">Dermal Fillers</a>
+            <a href="https://vsmedspas.com/neurotoxins">Neurotoxins</a>
+            <a href="https://vsmedspas.com/lipolytic-injections">Lipolytic Injections</a>
+            <a href="https://vsmedspas.com/prp-injections">PRP Injections</a>
+          </div>
+          <div>
+            <h6>Filler areas</h6>
+            <a href="https://vsmedspas.com/female-jawline">Female Jawline</a>
+            <a href="https://vsmedspas.com/full-facial-balancing">Full Facial Balancing</a>
+            <a href="https://vsmedspas.com/male-jawline">Male Jawline</a>
+            <a href="https://vsmedspas.com/lip-augmentation">Lip Augmentation</a>
+            <a href="https://vsmedspas.com/cheek-augmentation">Cheek Augmentation</a>
+            <a href="https://vsmedspas.com/male-chin">Male Chin Augmentation</a>
+            <a href="https://vsmedspas.com/female-chin">Female Chin</a>
+            <a href="https://vsmedspas.com/under-eye">Under Eye</a>
+            <a href="https://vsmedspas.com/butt-hips">Butt &amp; Hips</a>
+          </div>
+          <div>
+            <h6>Skin &amp; Signature</h6>
+            <a href="https://vsmedspas.com/microneedling">Microneedling</a>
+            <a href="https://vsmedspas.com/chemical-peels">Chemical Peels</a>
+            <a href="https://vsmedspas.com/glow-up-package">Glow Up Package</a>
+            <h6 style="margin-top:14px">&nbsp;</h6>
+            <a href="https://vsmedspas.com/treatments">All treatments →</a>
+          </div>
+        </div>
+      </div>
+      <a href="https://vsmedspas.com/experience">The VS Experience</a>
+      <a href="https://vsmedspas.com/results">Results</a>
+      <a href="https://vsmedspas.com/visit">Visit Us</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn" href="https://cmnov.myaestheticrecord.com/online-booking" target="_blank" rel="noopener">Book Appointment</a>
+      <a class="burger" href="https://vsmedspas.com/">Menu</a>
+    </div>
+  </div>
+  <span class="preview-note">Preview · not live</span>
+</header>
+
+<main class="hero">
+  <section class="stage-wrap" aria-label="Interactive treatment illustration">
+    <div class="board" id="board">
+      <div class="stage" id="stage">
+        <div class="face" id="face">
+          <canvas id="canvas" role="img" aria-label="AI-generated illustration of a face showing selected treatment areas"></canvas>
+          <div id="clipLayer" class="clip-layer" aria-hidden="true">
+            <img id="introPoster" class="clip-poster" src="assets/clips/marble-reveal-poster.webp" alt="" width="720" height="960" fetchpriority="high" decoding="sync">
+          </div>
+        </div>
+        <svg id="faceDots" class="face-dots" aria-hidden="true"></svg>
+      </div>
+      <svg id="calloutLines" class="callout-lines" aria-hidden="true"></svg>
+      <div id="callouts" class="callouts"></div>
+    </div>
+    <div class="zone-slot" id="zoneSlot"></div>
+    <button type="button" id="glowPill" class="glow-pill" hidden>Skin Glow</button>
+    <button type="button" id="replayIntro" class="replay-intro" hidden>Replay opening</button>
+  </section>
+
+  <aside class="panel">
+    <p class="eyebrow">Explore treatments</p>
+    <h1>Choose an area to <em>explore</em></h1>
+    <p class="lede" hidden></p>
+
+    <div class="zone-slot-panel" id="zoneSlotPanel">
+      <div class="zone-list" id="zoneList" role="group" aria-label="Treatment areas"></div>
+    </div>
+
+    <div class="info" id="info" aria-live="polite">
+      <div class="info-copy">
+        <p class="info-kicker" id="infoKicker">VS Med Spa</p>
+        <h2 id="infoTitle">Select an area</h2>
+        <p id="infoMeta" class="info-meta" hidden></p>
+        <p id="infoText">Choose an area to see its close up and a short description of the treatment VS Med Spa offers there.</p>
+        <a id="infoBook" class="book" href="#" target="_blank" rel="noopener" hidden>Book a consultation</a>
+      </div>
+      <figure class="info-ba" id="infoBa" hidden>
+        <img id="infoBaImg" alt="" width="900" height="900">
+      </figure>
+    </div>
+
+    <div class="opening-wait" id="openingWait" role="status" aria-live="polite">
+      <p class="opening-wait-word">Loading</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="reset" class="btn ghost">Reset</button>
+    </div>
+  </aside>
+</main>
+
+<script src="lib/gsap.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

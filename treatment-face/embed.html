@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VS Med Spas Treatment Areas</title>
+<meta name="description" content="Preview only interactive illustration of treatment areas. Not a live page and not a real patient.">
+<meta name="robots" content="noindex,nofollow">
+<script>window.TF_EMBED=true;if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");}document.documentElement.classList.add("embed");</script>
+<style>@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Figtree:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--board-ar:0.847826;--stage-left:16.667%;--stage-top:8.696%;--stage-w:64.103%;--stage-h:72.464%;--hh:76px}
+.board{aspect-ratio:var(--board-ar)}
+.stage{left:var(--stage-left);top:var(--stage-top);width:var(--stage-w);height:var(--stage-h)}
+</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="embed.css">
+</head>
+<body>
+
+<main class="hero">
+  <section class="stage-wrap" aria-label="Interactive treatment illustration">
+    <div class="board" id="board">
+      <div class="stage" id="stage">
+        <div class="face" id="face">
+          <canvas id="canvas" role="img" aria-label="AI-generated illustration of a face showing selected treatment areas"></canvas>
+          <div id="clipLayer" class="clip-layer" aria-hidden="true">
+          </div>
+        </div>
+        <svg id="faceDots" class="face-dots" aria-hidden="true"></svg>
+      </div>
+      <svg id="calloutLines" class="callout-lines" aria-hidden="true"></svg>
+      <div id="callouts" class="callouts"></div>
+    </div>
+    <div class="zone-slot" id="zoneSlot"></div>
+    <button type="button" id="glowPill" class="glow-pill" hidden>Skin Glow</button>
+    <button type="button" id="replayIntro" class="replay-intro" hidden>Replay opening</button>
+  </section>
+
+  <aside class="panel">
+    <p class="eyebrow tf-eyebrow">Explore your treatments</p>
+        <h1>Choose an area to <em>explore</em></h1>
+    <p class="lede" hidden></p>
+
+    <div class="zone-slot-panel" id="zoneSlotPanel">
+      <div class="zone-list" id="zoneList" role="group" aria-label="Treatment areas"></div>
+    </div>
+
+    <div class="info" id="info" aria-live="polite">
+      <div class="info-copy">
+        <p class="info-kicker" id="infoKicker">VS Med Spa</p>
+        <h2 id="infoTitle">Select an area</h2>
+        <p id="infoMeta" class="info-meta" hidden></p>
+        <p id="infoText">Choose an area to see its close up and a short description of the treatment VS Med Spa offers there.</p>
+        <a id="infoBook" class="book" href="#" target="_blank" rel="noopener" hidden>Book a consultation</a>
+      </div>
+      <figure class="info-ba" id="infoBa" hidden>
+        <img id="infoBaImg" alt="" width="900" height="900">
+      </figure>
+    </div>
+
+        <div class="controls">
+      <button type="button" id="reset" class="btn ghost">Reset</button>
+    </div>
+  </aside>
+</main>
+
+<script src="lib/gsap.min.js"></script>
+<script src="app.js"></script>
+<script>
+/* Homepage embed v3: Book a consultation and Reset share one small row under the info. */
+(function(){
+  function arrange(){
+    var book=document.getElementById('infoBook'), controls=document.querySelector('.controls'), reset=document.getElementById('reset');
+    if(!book||!controls||!reset) return;
+    if(window.TF_EMBED && book.parentElement!==controls){ controls.insertBefore(book, reset); controls.classList.add('tf-actions'); }
+  }
+  function syncBa(){
+    var ba=document.getElementById('infoBa'), panel=document.querySelector('.panel');
+    if(!ba||!panel) return;
+    if(ba.hidden || !window.matchMedia('(min-width:861px)').matches){ panel.style.removeProperty('--tf-ba-bottom'); panel.classList.remove('tf-ba-on'); return; }
+    var pr=panel.getBoundingClientRect(), br=ba.getBoundingClientRect();
+    panel.style.setProperty('--tf-ba-bottom', Math.round(br.bottom-pr.top)+'px');
+    panel.classList.add('tf-ba-on');
+  }
+  function sizeBa(){
+    var ba=document.getElementById('infoBa'), panel=document.querySelector('.panel');
+    if(!ba||!panel) return;
+    if(!window.matchMedia('(min-width:861px)').matches || ba.hidden){ panel.style.removeProperty('--tf-ba-h'); return; }
+    var copy=panel.querySelector('.info-copy');
+    var top=copy.getBoundingClientRect().bottom+14;
+    var pr=panel.getBoundingClientRect();
+    var availH=pr.bottom-top;
+    var cs=getComputedStyle(panel);
+    var availW=pr.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var rightHalf=pr.width; /* panel spans the right half: center within it, allow into the strip */
+    /* center the before and after under the heading and description column (its midpoint = the text block midpoint) */
+    var cr=copy.getBoundingClientRect(), cx=(cr.left+cr.right)/2-pr.left;
+    var room=2*Math.min(cx, pr.width-cx);
+    var h=Math.floor(Math.max(120,Math.min(availH,rightHalf,room)));
+    panel.style.setProperty('--tf-ba-h', h+'px');
+    panel.style.setProperty('--tf-ba-left', Math.round(cx-h/2)+'px');
+  }
+  window.tfSizeBa=sizeBa;
+  arrange(); syncBa(); sizeBa();
+  window.addEventListener('load',function(){arrange();syncBa();sizeBa();});
+  window.addEventListener('resize',function(){syncBa();sizeBa();});
+  setInterval(function(){syncBa();sizeBa();},500);
+  setTimeout(arrange,800);
+})();
+</script>
+
+<script>
+/* Homepage embed, desktop: keep the close up circle beside the face, in a reserved strip on the right side of the text half. */
+(function(){
+  var mq=window.matchMedia('(min-width:861px)');
+  function place(){
+    var board=document.getElementById('board'), cs=document.getElementById('callouts');
+    if(!board||!cs) return;
+    var list=[].slice.call(cs.querySelectorAll('.callout'));
+    if(!mq.matches){ list.forEach(function(c){ if(c.dataset.tfMoved){ c.style.removeProperty('left'); c.style.removeProperty('top'); delete c.dataset.tfMoved; } }); return; }
+    var br=board.getBoundingClientRect(); if(!br.width||!br.height) return;
+    list.forEach(function(c){
+      var img=c.querySelector('.callout-img')||c, lab=c.querySelector('.callout-label');
+      var ir=img.getBoundingClientRect(), lr=lab?lab.getBoundingClientRect():ir;
+      var w=Math.max(ir.width,lr.width), top=Math.min(ir.top,lr.top), bot=Math.max(ir.bottom,lr.bottom), h=bot-top;
+      if(!w||!h) return;
+      var gap=Math.round(Math.min(40,Math.max(18,br.width*0.04)));
+      var cx=br.right+gap+w/2; /* model is on the left half: circle goes to its right, in the text half */
+      var cy=Math.max(h/2+16, Math.min(br.height-h/2-16, br.height*0.30));
+      var off=(top+bot)/2-c.getBoundingClientRect().top; /* circle+label center relative to callout anchor */
+      c.style.setProperty('left', ((cx-br.left)/br.width*100).toFixed(3)+'%','important');
+      c.style.setProperty('top', ((cy-off)/br.height*100).toFixed(3)+'%','important');
+      c.dataset.tfMoved='1';
+    });
+  }
+  var tick=false;
+  function loop(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; place(); }); }
+  window.addEventListener('load',function(){
+    var cs=document.getElementById('callouts');
+    if(cs&&window.MutationObserver) new MutationObserver(loop).observe(cs,{attributes:true,childList:true,subtree:true,attributeFilter:['style','class']});
+    window.addEventListener('resize',loop);
+    setInterval(place,400);
+    loop();
+  });
+})();
+</script>
+</body>
+</html>
