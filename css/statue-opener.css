@@ -26,3 +26,36 @@ html.sop-landing,html.sop-landing body{scroll-behavior:auto!important}
 #sop .pre-skip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));min-width:64px;min-height:44px;padding:0 12px;background:none;border:0;color:#B39A6E;font:400 10.5px/1 "Jost",system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;cursor:pointer}
 
 #sop #sopWhite{position:absolute;inset:0;z-index:20;background:#fff;opacity:0;pointer-events:none}
+
+/* opener tagline: "DISCOVER A NEW YOU" in white, site heading font (Gilda Display), right of her face on desktop, below her chin on phones.
+   Entrance: each line drops in from above as its own depth layer (transform, opacity and a touch of blur only), staggered, with a soft settle. */
+#sop .sop-tagline{position:absolute;z-index:7;margin:0;pointer-events:none;color:#FFFFFF;font-family:"Gilda Display","Didot","Times New Roman",serif;font-weight:400;line-height:1.04;letter-spacing:-.015em;text-transform:uppercase;text-align:center;font-size:clamp(48px,6.2vw,92px)}
+#sop .sop-tagline span{display:block;opacity:0;transform-origin:50% 100%}
+#sop .sop-tagline span:nth-child(1){--dy:-72px;--sc:.97;--bl:5px;--dur:1.5s;--dl:0s}
+#sop .sop-tagline span:nth-child(2){--dy:-128px;--sc:.94;--bl:8px;--dur:1.6s;--dl:.18s}
+#sop .sop-tagline span:nth-child(3){--dy:-190px;--sc:.91;--bl:11px;--dur:1.7s;--dl:.36s}
+#sop .reveal.on ~ .sop-tagline span{animation:sopFall var(--dur) cubic-bezier(.16,.84,.3,1) calc(.5s + var(--dl)) both}
+@keyframes sopFall{
+  0%{opacity:0;transform:translate3d(0,var(--dy),0) scale(var(--sc));filter:blur(var(--bl))}
+  45%{opacity:1}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@media (min-aspect-ratio:9/10){
+  /* wide clip: open warm backdrop to the right of her hair. Capital letters are about 1.35x wider than lower case, so the size is 4.2vw (the hero headline is 6.2vw) to keep DISCOVER clear of her hair */
+  #sop .sop-tagline{right:calc(2.5% + 24px);top:45%;transform:translateY(-50%);font-size:clamp(34px,4.2vw,80px)}
+}
+@media (max-aspect-ratio:9/10){
+  /* tall clip on phones: her face fills the width, so the lines sit below her face, on her neck and chest */
+  #sop .sop-tagline{left:0;right:0;bottom:calc(8% + env(safe-area-inset-bottom))}
+  #sop .sop-tagline span:nth-child(2),#sop .sop-tagline span:nth-child(3){display:inline-block}
+  #sop .sop-tagline span:nth-child(3){--dy:-128px;--sc:.94;--bl:8px;--dur:1.6s;--dl:.18s}
+}
+@media (max-width:820px){
+  /* same mobile size as the homepage hero headline */
+  #sop .sop-tagline{font-size:54px}
+}
+@media (prefers-reduced-motion:reduce){#sop .sop-tagline span{opacity:1;animation:none!important;transform:none;filter:none}}
+
+/* v6 smoke layer: sits in front of her and the logo, behind the HUD and tagline until the ending, when it is raised over everything */
+#sop #sopSmoke{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);z-index:4;pointer-events:none;display:block}
+#sop #reveal,#sop #gl,#sop .sop-tagline,#sop #sopSmoke{will-change:translate}

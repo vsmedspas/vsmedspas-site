@@ -9,6 +9,7 @@
    GOMI patterns: gsap.quickTo pointer smoothing, gyro on phones, layered depth,
    pause when hidden, reduced-motion path. */
 import * as THREE from './vendor/three.module.min.js';
+import { createSmoke } from './statue-smoke.js';
 
 const d = document.documentElement;
 const SELF = import.meta.url;
@@ -35,6 +36,9 @@ video.poster = CLIP.still; video.src = CLIP.src;
 start();
 
 async function start() {
+  // ---------- smoke / clouds (own free WebGL fog shader): surrounds the frame at the start, parts to a bank over her shoulders, rises to cover everything at the end
+  let smoke = null;
+  try { smoke = createSmoke($('sop')); } catch (e) { smoke = null; }
   // ---------- renderer (devicePixelRatio, capped at 2)
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -148,10 +152,11 @@ async function start() {
   // Diameter about 10x the nav logo (desktop 46 px -> 460, phones 38 px -> 380), clamped so it stays fully on screen.
   const LOGO_UNITS = 986;                                  // outer ring diameter in logo units (from shards.json)
   const CORNER_MULT = 10, CORNER_PAD = portrait ? 12 : 28;
+  const CORNER_SHRINK = 0.70;                              // landed corner logo at 70% of its previous size
   const cornerWorld = () => {
     const nav = (anchorEl.getBoundingClientRect().width) || (portrait ? 38 : 46);
     const maxPx = portrait ? Math.min(W() - 2 * CORNER_PAD, 0.48 * W()) : Math.min(H() * 0.6, W() * 0.4);
-    const px = Math.min(CORNER_MULT * nav, maxPx);
+    const px = Math.min(CORNER_MULT * nav, maxPx) * CORNER_SHRINK;   // smaller landed corner logo so it clears her hair (top left margin unchanged)
     const cx = CORNER_PAD + px / 2, cy = CORNER_PAD + px / 2;
     return { pos: P(cx / W() * 2 - 1, 1 - cy / H() * 2, 0.5), s: (px / LOGO_UNITS) * visH(0.5) / H(), px };
   };
@@ -209,6 +214,24 @@ async function start() {
   window.addEventListener('pointermove', (e) => { qx((e.clientX / W() - .5) * 2); qy((e.clientY / H() - .5) * 2); }, { passive: true });
   window.addEventListener('deviceorientation', (e) => { if (e.gamma == null) return; qx(THREE.MathUtils.clamp(e.gamma / 25, -1, 1)); qy(THREE.MathUtils.clamp((e.beta - 45) / 25, -1, 1)); }, { passive: true });
 
+  // ---------- depth layers (v6): wall+her, logo, tagline and smoke each slide at their own rate, so the opener reads as a real 3D scene.
+  // Pointer on desktop, tilt on phones, a gentle idle drift otherwise. Only translate/scale (compositor friendly), eased, ~60fps.
+  const pl = { x: 0, y: 0, tx: 0, ty: 0, k: 0 };
+  let ptrSeen = false, gyroSeen = false;
+  const DEPTH = [   // [element, px at full tilt (x), px (y)]: far moves least, near moves most
+    [video, 7, 5], [canvas, 14, 10], [document.querySelector('#sop .sop-tagline'), 18, 12], [smoke && smoke.el, 24, 9]
+  ];
+  window.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; ptrSeen = true; pl.tx = (e.clientX / W() - .5) * 2; pl.ty = (e.clientY / H() - .5) * 2; }, { passive: true });
+  window.addEventListener('deviceorientation', (e) => { if (e.gamma == null) return; gyroSeen = true; pl.tx = THREE.MathUtils.clamp(e.gamma / 25, -1, 1); pl.ty = THREE.MathUtils.clamp((e.beta - 45) / 25, -1, 1); }, { passive: true });
+  function updateDepth(now, dt) {
+    if (REDUCE) return;
+    if (!ptrSeen && !gyroSeen) { pl.tx = Math.sin(now / 2900) * .75; pl.ty = Math.cos(now / 3700) * .5; }   // idle drift
+    const a = 1 - Math.exp(-dt * 3.2); pl.x += (pl.tx - pl.x) * a; pl.y += (pl.ty - pl.y) * a;
+    const kt = swapped ? 1 : 0; pl.k += (kt - pl.k) * (1 - Math.exp(-dt * 1.6));
+    for (const [el, ax, ay] of DEPTH) { if (el) el.style.translate = (-pl.x * ax * pl.k).toFixed(2) + 'px ' + (-pl.y * ay * pl.k).toFixed(2) + 'px'; }
+    video.style.scale = (1 + 0.03 * pl.k).toFixed(4);          // a hair of extra size so the wall never shows an edge while it slides
+  }
+
   // ---------- choreography (shards land ~2.4s, she emerges ~2.4-3.8s, loading + break overlap to ~8.8s)
   const st = { n: 0, sway: 0 };
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.inOut' } });
@@ -217,7 +240,6 @@ async function start() {
   const hit = (t, a) => { tl.to(shake, { y: -a, duration: 0.07, ease: 'power2.out' }, t).to(shake, { y: 0, duration: 0.7, ease: 'elastic.out(1,0.35)' }, t + 0.07); };
   hit(0.95, 0.03); hit(1.6, 0.04); hit(LAND - 0.02, 0.11);
   tl.to(par, { k: 1, duration: 0.5 }, LAND);
-  tl.to(st, { sway: 1, duration: 0.6 }, LAND);
   const TEM = LAND - 0.15, DEM = 1.2;                     // emergence from behind the logo
   tl.to(statueMat.uniforms.uOp, { value: 1, duration: 0.45, ease: 'none' }, TEM);
   tl.to(statue.position, { z: SZ_END, duration: DEM, ease: 'power3.inOut' }, TEM);
@@ -315,6 +337,14 @@ async function start() {
     if (flatK > 0 && !gold.transparent) { gold.transparent = true; goldSide.transparent = true; gold.needsUpdate = true; goldSide.needsUpdate = true; }
     gold.opacity = goldSide.opacity = 1 - flatK;
     if (flatK >= 1 && gold.visible) { gold.visible = false; goldSide.visible = false; }   // 3D pieces fully gone once flat
+    updateDepth(now, dt);
+    if (smoke) {
+      if (playing && !landed) {         // the bank rises from the bottom edge after she breaks apart (clip 5.2s to 6.9s) and stops at the cap just below her collarbone
+        const kb = Math.min(1, Math.max(0, (video.currentTime - 5.2) / 2.5)); smoke.s.bank = kb * kb * (3 - 2 * kb);
+      }
+      smoke.par.x = pl.x; smoke.par.y = pl.y;
+      smoke.render(now);
+    }
     renderer.render(scene, camera);
     // edits-5: second pass, flat logo only, straight-on perspective camera fixed at (0, 0, CAMZ)
     if (flatK > 0) {
@@ -335,6 +365,7 @@ async function start() {
     const go = () => {
       try { video.currentTime = 0; } catch (e) {}
       video.classList.add('on');
+      if (smoke) smoke.el.style.zIndex = '2';        // clouds now sit above the video and below the logo layer (canvas z 3)
       requestAnimationFrame(() => { statue.visible = false; canvas.classList.add('over'); gsap.to(par, { k: 0, duration: 0.8 }); });
     };
     if (video.readyState >= 2) go(); else video.addEventListener('loadeddata', go, { once: true });
@@ -360,6 +391,7 @@ async function start() {
     const o = document.getElementById('sop');
     const w = document.getElementById('sopWhite');
     toTop();
+    if (smoke) return smokeOut(o);
     const t0 = performance.now();
     (function fadeIn(now) {
       const k = Math.min(1, (now - t0) / WHITE_IN);
@@ -387,6 +419,38 @@ async function start() {
     })(t0);
   }
 
+  // ending (v6): the smoke rises from the bottom and fills the screen, the real homepage is swapped in underneath, then the smoke opens from the centre and clears
+  const COVER_MS = 1150, CLEAR_MS = 1250;
+  function smokeOut(o) {
+    const ss = smoke.s; smoke.el.style.zIndex = '15';
+    const t0 = performance.now();
+    (function up(now) {
+      const k = Math.min(1, (now - t0) / COVER_MS);
+      ss.cover = ease(k);
+      if (k < 1) return requestAnimationFrame(up);
+      ss.cover = 1;
+      toTop();
+      d.classList.add('sop-landing');
+      d.classList.remove('sop-on');
+      if (o) { o.style.background = 'transparent'; [].slice.call(o.children).forEach((c) => { if (c !== smoke.el) c.style.visibility = 'hidden'; }); }
+      try { video.pause(); } catch (e) {}
+      const t1 = performance.now();
+      (function down(n2) {
+        const k2 = Math.min(1, (n2 - t1) / CLEAR_MS);
+        ss.clear = ease(k2);
+        if (window.scrollY !== 0) toTop();
+        if (k2 < 1) return requestAnimationFrame(down);
+        renderer.setAnimationLoop(null);
+        try { renderer.dispose(); } catch (e) {}
+        smoke.dispose();
+        if (o) o.remove();
+        d.classList.remove('sop-landing');
+        setTimeout(() => d.classList.remove('vslock'), 2500);
+        toTop();
+      })(t1);
+    })(t0);
+  }
+
   function enterSite() {
     if (ready) return; ready = true; d.classList.add('ready');
     if (lenis) lenis.start();
@@ -402,6 +466,7 @@ async function start() {
     tl.progress(1, true); swapped = true; shown = true; st.n = 100; lk.k = 1; par.k = 0;
     statue.visible = false; canvas.classList.add('over'); pre.style.display = 'none';
     for (const l of layers) { l.ry = 0; l.op = 1; }
+    if (smoke) { smoke.s.bank = 1; smoke.el.style.zIndex = '2'; }
     gsap.set('#scrimB', { opacity: 1 }); gsap.set('.pre-hud', { opacity: 0 });
     try { sessionStorage.setItem('vs-opener-proto-played', '1'); } catch (e) {}
     const go = () => { video.classList.add('on'); if (REDUCE) { try { video.currentTime = LOOP_START; } catch (e) {} return; } try { video.currentTime = LOOP_START; } catch (e) {} video.playbackRate = 1; video.play().then(() => { playing = true; }).catch(() => {}); };
@@ -415,5 +480,16 @@ async function start() {
   window.__intro = { tl, LAND, TE, seek: (t) => tl.pause(t), shards: N, tris: () => renderer.info.render.triangles, lenis, video };
 
   if (FREEZE != null) tl.pause(Math.min(FREEZE, TE - 0.01));
-  else { video.load(); tl.play(TRIM_START); }   // edits-8: no trim; the full logo assembly and the glide to the corner play from the start
+  else {
+    // v9: no solid marble intro. We land straight on her face as the marble statue (the first frame / poster of the reveal clip, shown instantly by the loader),
+    // and the break plays as before. The intro part of the timeline (logo assembly in the centre, statue emergence) is skipped.
+    tl.pause(TE, false);
+    lk.k = 1;                                   // the logo is already in its corner
+    swapped = true; ringMoved = true; ringT0 = ringClock - 4; flatK = 1;   // logo assembled, flat and glowing, as it is once it has landed
+    video.classList.add('on'); canvas.classList.add('over'); statue.visible = false;
+    try { sessionStorage.setItem('vs-opener-proto-played', '1'); } catch (e) {}
+    playBreak();                                // the clip starts from its first frame (the marble statue face)
+    canvas.style.opacity = '0';
+    gsap.to(canvas, { opacity: 1, duration: 1.3, ease: 'power2.out', delay: 0.15 });   // the corner logo fades in softly
+  }
 }
