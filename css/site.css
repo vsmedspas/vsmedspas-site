@@ -992,3 +992,14 @@ main{padding-top:10px}
 
 /* v23: headline text in deep brown (buttons, body, eyebrows unchanged) */
 h1,h2,h3,.serif:not(.btn):not(a.btn){color:#5B4636!important}
+
+/* v24: home hero photo stays straight up and down (no 3D tilt); keeps its settle slide/scale */
+html.mo .hero .media.mx-3d{
+  transform:translate3d(0,var(--mx3y,16px),var(--mx3z,-56px)) scale(var(--mx3s,.96));
+}
+@media (max-width:820px){
+  html.mo .hero .media.mx-3d{
+    transform:translate3d(0,var(--mx3y,10px),var(--mx3z,-36px)) scale(var(--mx3s,.97));
+  }
+}
+html.mo .hero .media.mx-3d.mx-land{transform:none}
