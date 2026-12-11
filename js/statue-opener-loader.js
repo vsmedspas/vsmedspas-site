@@ -20,11 +20,16 @@
   function build() {
     if (document.getElementById('sop')) return;
     var o = document.createElement('div'); o.id = 'sop'; o.setAttribute('aria-hidden', 'true');
-    o.innerHTML = '<video id="reveal" class="reveal" muted playsinline preload="auto" disablepictureinpicture></video>' +
+    var portrait = window.innerWidth / window.innerHeight < 0.9;   // same choice as js/statue-opener.js
+    var still = new URL('../assets/statue-opener/' + (portrait ? 'statue-tall.webp' : 'statue-wide.webp'), self).href;
+    var clip = new URL('../assets/statue-opener/' + (portrait ? 'reveal-tall.mp4' : 'reveal-wide.mp4'), self).href;
+    var pre = document.createElement('link'); pre.rel = 'preload'; pre.as = 'image'; pre.href = still; document.head.appendChild(pre);
+    o.innerHTML = '<video id="reveal" class="reveal on" poster="' + still + '" src="' + clip + '" muted playsinline preload="auto" disablepictureinpicture></video>' +
       '<div id="veil" class="veil"></div><div id="scrimB" class="scrim-b"></div><canvas id="gl"></canvas>' +
       '<div id="pre" class="pre"><div class="pre-hud"><div class="pre-count"><span id="count">00</span></div>' +
       '<div class="pre-load"><span class="pre-load-word" id="loadWord" data-text="Loading">Loading</span><span class="pre-load-line"><i id="loadBar"></i></span></div></div>' +
-      '<button type="button" class="pre-skip" id="skip">Skip</button></div><div id="sopWhite"></div>';
+      '<button type="button" class="pre-skip" id="skip">Skip</button></div>' +
+      '<p class="sop-tagline"><span>Discover</span> <span>a new</span> <span>you</span></p><div id="sopWhite"></div>';
     document.body.appendChild(o);
     var im = document.createElement('script'); im.type = 'importmap';
     im.textContent = JSON.stringify({ imports: { three: new URL('vendor/three.module.min.js', self).href } });
