@@ -1007,3 +1007,4 @@ html.mo .hero .media.mx-3d.mx-land{transform:none}
 .igrid a.vid{position:relative;cursor:pointer}
 .igrid a.vid img{object-fit:contain;object-position:50% 50%}
 .igrid a.vid::after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,253,249,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23221E1A'/%3E%3C/svg%3E") center/18px no-repeat}
+.igrid a.full img{object-fit:contain;object-position:50% 50%}
