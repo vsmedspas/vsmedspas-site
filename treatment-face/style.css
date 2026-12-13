@@ -406,3 +406,9 @@ html.preloader-hold:not(.pre-statue-landed) .stage,
 html.preloader-hold:not(.pre-statue-landed) .board{opacity:0;visibility:hidden}
 html.preloader-hold.pre-statue-landed .stage,
 html.preloader-hold.pre-statue-landed .board{opacity:1;visibility:visible}
+
+/* Dec 12: Chin before and after (959x954) shows in full, panel matches the image ratio */
+.info-ba:has(> img[src$="ba/chin.jpg"]){aspect-ratio:959/954}
+@media (min-width:861px){
+  .info-ba:has(> img[src$="ba/chin.jpg"]){height:auto;min-height:0}
+}
