@@ -234,3 +234,12 @@ html.embed .tf-eyebrow{font-family:var(--caps);font-size:13px;letter-spacing:.30
 @media (min-width:861px){
   html.embed .panel .info-ba{left:var(--tf-ba-left,0) !important;right:auto !important;margin:0 !important}
 }
+
+/* Dec 12: Chin before and after (959x954) shows in full, panel matches the image ratio */
+html.embed .info-ba:has(> img[src$="ba/chin.jpg"]){aspect-ratio:959/954}
+@media (max-width:860px){
+  html.embed .panel .info-ba:has(> img[src$="ba/chin.jpg"]){height:auto !important}
+}
+@media (min-width:861px){
+  html.embed .panel .info-ba:has(> img[src$="ba/chin.jpg"]){height:auto !important}
+}
