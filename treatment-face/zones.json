@@ -212,6 +212,8 @@
       "labelPos": "below",
       "circle": "assets/callouts/laugh-lines.webp",
       "clip": "assets/clips/muse-nasolabial-dec12-v3.mp4",
+      "ba": "assets/ba/laugh_lines.jpg",
+      "baAlt": "Before and after of dermal filler for laugh lines. Real VS Med Spas patient; individual results vary.",
       "description": "Hyaluronic acid and collagen stimulating fillers to sculpt, balance and restore. Dermal fillers are injectable gels placed beneath the skin to restore volume, refine contour and bring balance to the face. Smile lines are among the areas planned together in the Glow Up Package.",
       "copyIsPlaceholder": false,
       "clipWebm": "assets/clips/muse-nasolabial-dec12-v3.webm",
