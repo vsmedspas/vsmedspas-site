@@ -799,7 +799,8 @@
     }
     clearTimeout(hoverClipTimer);
     showInfo(selected);
-    if (selected && useClip) playZoneClip(selected);
+    if (selected && useClip && !selected.clip && clipMode === 'zone') startIdleClips(); // zone without a clip: stop the previous tab's clip
+    else if (selected && useClip) playZoneClip(selected);
     else startIdleClips();
     playReveal(selected, prev);
   }
