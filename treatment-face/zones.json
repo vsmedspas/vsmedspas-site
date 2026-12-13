@@ -369,6 +369,22 @@
       "copyIsPlaceholder": false,
       "service": "Dermal Filler",
       "sourceUrl": "https://vsmedspas.com/full-facial-balancing"
+    },
+    {
+      "id": "facial_slimming",
+      "label": "Facial Slimming",
+      "labelLines": [
+        "Facial",
+        "Slimming"
+      ],
+      "kind": "tab",
+      "clip": "assets/clips/muse-facial-slimming-dec12-v4.mp4",
+      "clipWebm": "assets/clips/muse-facial-slimming-dec12-v4.webm",
+      "clipLoopClean": false,
+      "description": "Neurotoxin placed in the masseter muscles may soften a wide or prominent lower face and support a slimmer, more V shaped contour. Suitability and dosing are decided in consultation.",
+      "copyIsPlaceholder": false,
+      "service": "Neurotoxins",
+      "sourceUrl": "https://vsmedspas.com/neurotoxins"
     }
   ]
 }
