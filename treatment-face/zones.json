@@ -211,10 +211,10 @@
       "side": "right",
       "labelPos": "below",
       "circle": "assets/callouts/laugh-lines.webp",
-      "clip": "assets/clips/laugh-lines.mp4",
+      "clip": "assets/clips/muse-nasolabial-dec12.mp4",
       "description": "Hyaluronic acid and collagen stimulating fillers to sculpt, balance and restore. Dermal fillers are injectable gels placed beneath the skin to restore volume, refine contour and bring balance to the face. Smile lines are among the areas planned together in the Glow Up Package.",
       "copyIsPlaceholder": false,
-      "clipWebm": "assets/clips/laugh-lines.webm",
+      "clipWebm": "assets/clips/muse-nasolabial-dec12.webm",
       "clipLoopClean": false,
       "service": "Dermal Filler",
       "sourceUrl": "https://vsmedspas.com/dermal-filler"
@@ -237,10 +237,10 @@
       "side": "left",
       "labelPos": "below",
       "circle": "assets/callouts/jawline.webp",
-      "clip": "assets/clips/jawline.mp4",
+      "clip": "assets/clips/muse-jawline-dec12.mp4",
       "description": "Filler placed to define and sculpt a softer, contoured jawline. Your injector plans placement and the amount of product around your anatomy and the look you want, from subtle refinement to a more sculpted result.",
       "copyIsPlaceholder": false,
-      "clipWebm": "assets/clips/jawline.webm",
+      "clipWebm": "assets/clips/muse-jawline-dec12.webm",
       "clipLoopClean": false,
       "service": "Dermal Filler",
       "sourceUrl": "https://vsmedspas.com/female-jawline",
@@ -294,8 +294,8 @@
       "side": "right",
       "labelPos": "below",
       "circle": "assets/callouts/lips.webp",
-      "clip": "assets/clips/lips.mp4",
-      "clipWebm": "assets/clips/lips.webm",
+      "clip": "assets/clips/muse-lips-dec12.mp4",
+      "clipWebm": "assets/clips/muse-lips-dec12.webm",
       "clipLoopClean": false,
       "description": "Shape, symmetry and hydration for the lips. Your injector plans placement and the amount of product around your anatomy and the look you want, from subtle refinement to a more sculpted result.",
       "copyIsPlaceholder": false,
@@ -353,6 +353,22 @@
       "sourceUrl": "https://vsmedspas.com/chemical-peels",
       "ba": "assets/ba/glow.webp",
       "baAlt": "Before and after of a professional chemical peel. Real VS Med Spas patient; individual results vary."
+    },
+    {
+      "id": "full_facial_balancing",
+      "label": "Full Facial Balancing",
+      "labelLines": [
+        "Full Facial",
+        "Balancing"
+      ],
+      "kind": "tab",
+      "clip": "assets/clips/muse-full-facial-balancing-dec12.mp4",
+      "clipWebm": "assets/clips/muse-full-facial-balancing-dec12.webm",
+      "clipLoopClean": false,
+      "description": "Filler and neurotoxin planned together for overall harmony across the whole face. Your injector looks at proportion, contour and expression as a whole, then builds a plan that keeps results natural.",
+      "copyIsPlaceholder": false,
+      "service": "Dermal Filler",
+      "sourceUrl": "https://vsmedspas.com/full-facial-balancing"
     }
   ]
 }
