@@ -570,6 +570,7 @@
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'zone-btn'; b.dataset.id = z.id; b.textContent = z.label;
     b.setAttribute('aria-pressed', 'false');
+    if (z.inactive) { b.classList.add('is-inactive'); b.setAttribute('aria-disabled', 'true'); }
     b.addEventListener('click', () => selectZone(z));
     list.appendChild(b);
     els[z.id] = Object.assign(els[z.id] || {}, { btn: b });
@@ -779,9 +780,11 @@
   }
 
   const DEFAULT_ZONE_ID = 'forehead_wrinkles';
+  const LOAD_DEFAULT_ZONE_ID = 'glow'; // default selected tab on load
   function selectZone(z, opts) {
     const playClip = !opts || opts.playClip !== false;
     const allowToggle = !opts || opts.allowToggle !== false;
+    if (z && z.inactive) return; // inactive zone: tapping does nothing and keeps the current selection
     if (!introDone || introPlaying || waitingForGesture) finishIntro();
     if (!introDone) return;
     if (allowToggle && z && selected === z) z = null; // toggle off
@@ -805,7 +808,7 @@
     playReveal(selected, prev);
   }
   function applyDefaultZone() {
-    const z = byId(DEFAULT_ZONE_ID);
+    const z = byId(LOAD_DEFAULT_ZONE_ID) || byId(DEFAULT_ZONE_ID);
     if (!z || !introDone) return;
     selectZone(z, { playClip: false, allowToggle: false });
   }
@@ -814,6 +817,18 @@
     if (!el) return;
     el.addEventListener('click', (ev) => { ev.preventDefault(); selectZone(z); });
   }
+  // Inactive tabs stay tappable targets even when a selected zone's leader hit line lies over the tab row:
+  // a tap inside an inactive tab does nothing and keeps the current selection.
+  document.addEventListener('click', (ev) => {
+    for (const z of zones) {
+      const b = z.inactive && els[z.id] && els[z.id].btn;
+      if (!b || !b.getClientRects().length) continue;
+      const r = b.getBoundingClientRect();
+      if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) {
+        ev.preventDefault(); ev.stopPropagation(); return;
+      }
+    }
+  }, true);
   for (const z of calloutZones) {
     const e = els[z.id];
     bindCallout(e.callout, z);

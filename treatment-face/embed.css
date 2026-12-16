@@ -243,3 +243,5 @@ html.embed .info-ba:has(> img[src$="ba/chin.jpg"]){aspect-ratio:959/954}
 @media (min-width:861px){
   html.embed .panel .info-ba:has(> img[src$="ba/chin.jpg"]){height:auto !important}
 }
+/* inactive zones (temporarily, until new clips arrive): subtle dimmed look; remove inactive from zones.json to restore */
+html.embed .zone-btn.is-inactive{opacity:.5}

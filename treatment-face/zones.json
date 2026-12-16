@@ -194,6 +194,7 @@
     },
     {
       "id": "laugh_lines",
+      "inactive": true,
       "label": "Laugh Lines",
       "labelLines": [
         "Laugh",
@@ -372,6 +373,7 @@
     },
     {
       "id": "facial_slimming",
+      "inactive": true,
       "label": "Facial Slimming",
       "labelLines": [
         "Facial",
