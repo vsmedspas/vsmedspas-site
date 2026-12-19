@@ -961,3 +961,31 @@
     applyDefaultZone, alignPanelToFace, updateTextOverflowHint, clampCallouts
   };
 })();
+
+/* Dec 19: every Muse clip stays muted. If anything turns the sound on, it is muted again right away. */
+(function () {
+  function lock(v) {
+    if (!v || v.tagName !== 'VIDEO') return;
+    if (!v.muted) v.muted = true;
+    if (!v.defaultMuted) v.defaultMuted = true;
+    if (!v.hasAttribute('muted')) v.setAttribute('muted', '');
+    if (v.volume !== 0) v.volume = 0;
+  }
+  function lockAll() { document.querySelectorAll('video').forEach(lock); }
+  document.addEventListener('volumechange', function (e) { lock(e.target); }, true);
+  document.addEventListener('play', function (e) { lock(e.target); }, true);
+  document.addEventListener('playing', function (e) { lock(e.target); }, true);
+  if (window.MutationObserver) {
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        [].slice.call(m.addedNodes).forEach(function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === 'VIDEO') lock(n);
+          else if (n.querySelectorAll) n.querySelectorAll('video').forEach(lock);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  lockAll();
+  window.addEventListener('load', lockAll);
+})();
