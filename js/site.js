@@ -24,6 +24,7 @@
       stage.classList.add('swap');
       setTimeout(function(){var a=c.dataset.a.split('|');imgs[0].src=a[0];imgs[1].src=a[1];imgs[0].alt=c.dataset.t+' before and after';imgs[1].alt=c.dataset.t+' before and after';
         var rf=imgs[1].parentElement;if(c.dataset.v){rf.classList.add('vid');rf.setAttribute('data-video',c.dataset.v);rf.setAttribute('aria-label',c.dataset.t+' video, tap to play')}else{rf.classList.remove('vid');rf.removeAttribute('data-video');rf.removeAttribute('aria-label')}
+        var lf=imgs[0].parentElement,lv=lf.querySelector('video');if(lv){if(c.dataset.vl){lf.classList.add('vid');lf.setAttribute('data-video',c.dataset.vl);lf.setAttribute('aria-label',c.dataset.t+' video, tap to play');lv.muted=true;lv.defaultMuted=true;lv.setAttribute('muted','');var lp=lv.play();if(lp&&lp.catch)lp.catch(function(){})}else{lf.classList.remove('vid');lf.removeAttribute('data-video');lf.removeAttribute('aria-label');lv.pause()}}
         selN.textContent=('0'+(i+1)).slice(-2);selT.textContent=c.dataset.t;selL.href=c.dataset.h;
         var done=0;[].forEach.call(imgs,function(im){if(im.complete){done++}else im.onload=function(){stage.classList.remove('swap')}});if(done===2)stage.classList.remove('swap');
         setTimeout(function(){stage.classList.remove('swap')},600)},300);
