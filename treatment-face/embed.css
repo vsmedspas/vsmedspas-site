@@ -245,3 +245,7 @@ html.embed .info-ba:has(> img[src$="ba/chin.jpg"]){aspect-ratio:959/954}
 }
 /* inactive zones (temporarily, until new clips arrive): subtle dimmed look; remove inactive from zones.json to restore */
 html.embed .zone-btn.is-inactive{opacity:.5}
+
+/* Dec 19: Facial Slimming before and after is portrait, so show the whole image without cropping */
+html.embed .info-ba:has(> img[src$="ba/facial-slimming-dec19.jpg"]){aspect-ratio:1080/1350}
+html.embed .info-ba:has(> img[src$="ba/facial-slimming-dec19.jpg"]) > img{object-fit:contain}
