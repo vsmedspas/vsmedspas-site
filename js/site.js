@@ -14,6 +14,52 @@
     var o=mn.classList.toggle('open');document.body.style.overflow=o?'hidden':'';b.setAttribute('aria-expanded',o)})});
   if(mn) mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('open');document.body.style.overflow=''})});
 
+  // open top header Treatments menu for all /treatments links (Explore Treatments, View all treatments, etc.)
+  var dd=document.querySelector('.nav .dd');
+  function openHeaderTreatments(e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    if(dd && dd.offsetParent!==null){
+      dd.classList.add('open');
+      var btn=dd.querySelector('button');
+      if(btn){
+        btn.setAttribute('aria-expanded','true');
+        try{btn.focus({preventScroll:true})}catch(_){btn.focus()}
+      }
+    } else if(mn){
+      mn.classList.add('open');
+      document.body.style.overflow='hidden';
+      var mt=mn.querySelector('.mtog'), ms=mn.querySelector('.msub');
+      if(ms) ms.classList.add('open');
+      if(mt) mt.setAttribute('aria-expanded','true');
+    }
+  }
+  if(dd){
+    var ddBtn=dd.querySelector('button');
+    if(ddBtn){
+      ddBtn.addEventListener('click',function(e){
+        e.stopPropagation();
+        var o=dd.classList.toggle('open');
+        ddBtn.setAttribute('aria-expanded',String(o));
+      });
+    }
+    document.addEventListener('click',function(e){
+      if(dd.classList.contains('open') && !dd.contains(e.target)){
+        dd.classList.remove('open');
+        if(ddBtn) ddBtn.setAttribute('aria-expanded','false');
+      }
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape' && dd.classList.contains('open')){
+        dd.classList.remove('open');
+        if(ddBtn) ddBtn.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  document.querySelectorAll('a[href="/treatments"],a[href="/treatments.html"],a[href="treatments.html"]').forEach(function(a){
+    a.addEventListener('click',openHeaderTreatments);
+  });
+
+
   // areas selector
   var stage=document.querySelector('.areas-stage');
   if(stage){
