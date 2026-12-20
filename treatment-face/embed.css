@@ -249,3 +249,9 @@ html.embed .zone-btn.is-inactive{opacity:.5}
 /* Dec 19: Facial Slimming before and after is portrait, so show the whole image without cropping */
 html.embed .info-ba:has(> img[src$="ba/facial-slimming-dec19.jpg"]){aspect-ratio:1080/1350}
 html.embed .info-ba:has(> img[src$="ba/facial-slimming-dec19.jpg"]) > img{object-fit:contain}
+/* Dec 19: on desktop keep the Facial Slimming frame the same portrait shape as the image, so there are no side bands */
+@media (min-width:861px){
+  html.embed .panel .info-ba:has(> img[src$="ba/facial-slimming-dec19.jpg"]){
+    width:calc(var(--tf-ba-h, 300px) * 1080 / 1350) !important;
+  }
+}
