@@ -247,7 +247,7 @@
       "clipLoopClean": false,
       "service": "Dermal Filler",
       "sourceUrl": "https://vsmedspas.com/female-jawline",
-      "ba": "assets/ba/jawline.webp",
+      "ba": "assets/ba/jawline-dec19.jpg",
       "baAlt": "Before and after of jawline filler and contouring. Real VS Med Spas patient; individual results vary."
     },
     {
@@ -369,7 +369,9 @@
       "description": "Filler and neurotoxin planned together for overall harmony across the whole face. Your injector looks at proportion, contour and expression as a whole, then builds a plan that keeps results natural.",
       "copyIsPlaceholder": false,
       "service": "Dermal Filler",
-      "sourceUrl": "https://vsmedspas.com/full-facial-balancing"
+      "sourceUrl": "https://vsmedspas.com/full-facial-balancing",
+      "ba": "assets/ba/full-facial-balancing-dec19.jpg",
+      "baAlt": "Before and after of full facial balancing. Real VS Med Spas patient; individual results vary."
     },
     {
       "id": "facial_slimming",
