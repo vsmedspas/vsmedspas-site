@@ -255,3 +255,6 @@ html.embed .info-ba:has(> img[src$="ba/facial-slimming-dec19.jpg"]) > img{object
     width:calc(var(--tf-ba-h, 300px) * 1080 / 1350) !important;
   }
 }
+
+/* Dec 29: show the entire before and after photo without cropping */
+html.embed .panel .info-ba > img{object-fit:contain}

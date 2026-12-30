@@ -445,6 +445,10 @@
   }
 
   function clampCallouts() {
+    if (window.TF_EMBED && !isMobileLayout() && window.tfPlaceCallouts) {
+      window.tfPlaceCallouts();
+      return;
+    }
     if (isMobileLayout()) {
       for (const z of calloutZones) {
         const e = els[z.id];

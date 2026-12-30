@@ -17,7 +17,7 @@
 .stage{left:var(--stage-left);top:var(--stage-top);width:var(--stage-w);height:var(--stage-h)}
 </style>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="embed.css">
+<link rel="stylesheet" href="embed.css?v=dec29">
 </head>
 <body>
 
@@ -69,7 +69,7 @@
 </main>
 
 <script src="lib/gsap.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=dec29"></script>
 <script>
 /* Homepage embed v3: Book a consultation and Reset share one small row under the info. */
 (function(){
@@ -89,20 +89,63 @@
   function sizeBa(){
     var ba=document.getElementById('infoBa'), panel=document.querySelector('.panel');
     if(!ba||!panel) return;
-    if(!window.matchMedia('(min-width:861px)').matches || ba.hidden){ panel.style.removeProperty('--tf-ba-h'); return; }
+    if(!window.matchMedia('(min-width:861px)').matches){ panel.style.removeProperty('--tf-ba-h'); document.documentElement.removeAttribute('data-tf-needed'); return; }
+    if(ba.hidden){ panel.style.removeProperty('--tf-ba-h'); resizeFrame(panel.querySelector('.info-copy').getBoundingClientRect().bottom-panel.getBoundingClientRect().top+20); return; }
     var copy=panel.querySelector('.info-copy');
     var top=copy.getBoundingClientRect().bottom+14;
     var pr=panel.getBoundingClientRect();
-    var availH=pr.bottom-top;
+    var baseH=pr.height;
+    try{ if(window.parent!==window && window.frameElement) baseH=window.parent.innerHeight-86; }catch(e){}
+    var availH=pr.top+baseH-top;
     var cs=getComputedStyle(panel);
     var availW=pr.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
     var rightHalf=pr.width; /* panel spans the right half: center within it, allow into the strip */
     /* center the before and after under the heading and description column (its midpoint = the text block midpoint) */
     var cr=copy.getBoundingClientRect(), cx=(cr.left+cr.right)/2-pr.left;
     var room=2*Math.min(cx, pr.width-cx);
-    var h=Math.floor(Math.max(120,Math.min(availH,rightHalf,room)));
+    var existing=Math.floor(Math.max(120,Math.min(availH,rightHalf,room)));
+    /* Dec 29: restore the earlier 480px before and after and grow the section on shorter screens */
+    var circle=Math.min(150,Math.max(110,window.innerWidth*0.10));
+    var stripGap=Math.round(Math.min(40,Math.max(18,pr.left*0.04)));
+    var minLeft=Math.ceil(stripGap+circle+10);
+    var maxRight=pr.width-16;
+    var img=ba.querySelector('img');
+    var portrait=img&&/ba\/facial-slimming-dec19\.jpg$/.test(img.getAttribute('src')||'');
+    /* on standard desktop widths keep the full 480px photo and tuck the close up slightly left if needed */
+    var target=window.innerWidth>=1200?480:Math.min(480,Math.floor(maxRight-minLeft));
+    if(portrait) target=Math.min(480,Math.floor((maxRight-minLeft)/0.8));
+    var h=Math.max(existing,target);
+    var w=portrait?h*1080/1350:h;
+    var left=cx-h/2;
+    /* keep the restored photo centered under the description whenever possible, inside the right panel */
+    if(h>existing){
+      if(left+w>maxRight) left=maxRight-w;
+      if(portrait){
+        /* center the portrait photo under the description */
+        left=Math.min(maxRight-w,Math.max(minLeft,cx-w/2));
+      }
+      var lowerLeft=14;
+      if(left<lowerLeft) left=lowerLeft;
+    }
     panel.style.setProperty('--tf-ba-h', h+'px');
-    panel.style.setProperty('--tf-ba-left', Math.round(cx-h/2)+'px');
+    panel.style.setProperty('--tf-ba-left', Math.round(left)+'px');
+    var ratio=1;
+    if(img&&/ba\/chin\.jpg$/.test(img.getAttribute('src')||'')) ratio=954/959;
+    resizeFrame(Math.ceil(top-pr.top+h*ratio));
+  }
+  function resizeFrame(needed){
+    needed=Math.ceil(needed);
+    document.documentElement.setAttribute('data-tf-needed',String(needed));
+    try{
+      var frame=window.frameElement;
+      if(!frame) return;
+      if(window.parent.tfFitFrame){ window.parent.tfFitFrame(); return; }
+      /* also support a homepage that was cached before this change */
+      var H=Math.max(window.parent.innerHeight-86,needed);
+      if(frame.style.height!==H+'px') frame.style.height=H+'px';
+      var sw=document.querySelector('.stage-wrap');
+      if(sw&&sw.style.height!==H+'px') sw.style.height=H+'px';
+    }catch(e){}
   }
   window.tfSizeBa=sizeBa;
   arrange(); syncBa(); sizeBa();
@@ -130,8 +173,53 @@
       if(!w||!h) return;
       var gap=Math.round(Math.min(40,Math.max(18,br.width*0.04)));
       var cx=br.right+gap+w/2; /* model is on the left half: circle goes to its right, in the text half */
-      var cy=Math.max(h/2+16, Math.min(br.height-h/2-16, br.height*0.30));
-      var off=(top+bot)/2-c.getBoundingClientRect().top; /* circle+label center relative to callout anchor */
+      var panel=document.querySelector('.panel');
+      var heading=document.querySelector('.tf-eyebrow');
+      /* always below the heading, with room for the active circle's slight enlargement */
+      var safeTop=(heading?heading.getBoundingClientRect().bottom:br.top+44)+22;
+      var anchors=window.__treatFace&&window.__treatFace.anchors;
+      var anchor=anchors&&anchors[c.dataset.id];
+      var level=anchor?Math.max(0,Math.min(1,(anchor[1]-0.22)/0.51)):0;
+      var ba=document.getElementById('infoBa'), panelRect=panel.getBoundingClientRect();
+      var lower=br.bottom-16;
+      var right=Math.max(ir.width,lr.width);
+      var callRight=cx+right/2;
+      if(ba&&!ba.hidden){
+        var bar=ba.getBoundingClientRect();
+        if(bar.left<callRight+6) lower=Math.min(lower,bar.top-14);
+      }
+      var maxTop=Math.max(safeTop,lower-h);
+      /* upper facial areas sit higher in the strip, lower areas sit further down */
+      var wantedTop=safeTop+level*Math.min(180,Math.max(0,maxTop-safeTop));
+      wantedTop=Math.min(maxTop,Math.max(safeTop,wantedTop));
+      /* if the large photo extends toward the close up strip, keep the circle beside the face with a smaller gap */
+      if(ba&&!ba.hidden){
+        var photo=ba.getBoundingClientRect();
+        var renderedRight=cx+right/2;
+        var renderedLeft=cx-right/2;
+        if(wantedTop+h>photo.top-10 && renderedRight>photo.left-8){
+          var shift=renderedRight-(photo.left-8);
+          var available=Math.max(0,renderedLeft-(br.right+12));
+          cx-=Math.min(shift,available);
+          if(cx+right/2>photo.left-8){
+            wantedTop=Math.max(safeTop,Math.min(wantedTop,photo.top-10-h));
+          }
+        }
+      }
+      /* keep the callout left of the buttons and description on narrower desktop screens */
+      var content=document.querySelector('#zoneList');
+      var copy=document.querySelector('.info-copy');
+      var contentLeft=copy?copy.getBoundingClientRect().left:Infinity;
+      if(content&&content.getClientRects().length) contentLeft=Math.min(contentLeft,content.getBoundingClientRect().left);
+      var contentBottom=copy?copy.getBoundingClientRect().bottom:0;
+      if(wantedTop<contentBottom && cx+right/2>contentLeft-8){
+        cx=contentLeft-8-right/2;
+      }
+      /* account for the callout's centering transform; the old offset placed every circle too high */
+      var transform=getComputedStyle(c).transform;
+      var ty=transform&&transform!=='none'?new DOMMatrixReadOnly(transform).m42:0;
+      var cy=wantedTop-br.top;
+      var off=(top-c.getBoundingClientRect().top)+ty;
       c.style.setProperty('left', ((cx-br.left)/br.width*100).toFixed(3)+'%','important');
       c.style.setProperty('top', ((cy-off)/br.height*100).toFixed(3)+'%','important');
       c.dataset.tfMoved='1';
@@ -139,6 +227,7 @@
   }
   var tick=false;
   function loop(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; place(); }); }
+  window.tfPlaceCallouts=place;
   window.addEventListener('load',function(){
     var cs=document.getElementById('callouts');
     if(cs&&window.MutationObserver) new MutationObserver(loop).observe(cs,{attributes:true,childList:true,subtree:true,attributeFilter:['style','class']});
